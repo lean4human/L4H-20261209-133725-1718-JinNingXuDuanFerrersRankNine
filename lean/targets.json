@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-133725-1718-JinNingXuDuanFerrersRankNine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(F\\) be a finite field of odd order \\(q>3\\). Let \\(\\mathcal D=[[2,3,4,4]]_3\\) be the \\(12\\times12\\) Ferrers diagram with top-aligned column heights \\((6,6,6,9,9,9,12,12,12,12,12,12)\\). Does there exist, for every such \\(F\\), an \\(F\\)-linear subspace \\(C\\) of \\(12\\times12\\) matrices supported on \\(\\mathcal D\\), of dimension \\(27\\) and minimum rank distance exactly \\(9\\)?",
+          "title": "Optimal rank-distance-nine codes for [[2,3,4,4]]₃ (Jin–Ning–Xu–Duan, Problem 1 example)",
+          "value": "The example asks whether the dimension bound \\(27\\) is attained throughout the specified field range. Its repeated full columns give \\(k_{r-1}+(t-r+1)=5>4=k_t\\), beyond the sufficient condition in Proposition 3.12."
+        },
+        "zh": {
+          "statement": "设 \\(F\\) 是奇数阶有限域，\\(q=|F|>3\\)。令 \\(\\mathcal D=[[2,3,4,4]]_3\\) 为 \\(12\\times12\\) Ferrers 图，其各列顶端对齐，列高依次为 \\((6,6,6,9,9,9,12,12,12,12,12,12)\\)。对每个这样的 \\(F\\)，是否都存在由 \\(12\\times12\\) 矩阵组成并支撑于 \\(\\mathcal D\\) 的 \\(F\\)-线性子空间 \\(C\\)，使其维数为 \\(27\\)，最小秩距离恰为 \\(9\\)？",
+          "title": "[[2,3,4,4]]₃ 上秩距离为九的最优 Ferrers 图秩度量码（Jin–Ning–Xu–Duan，问题 1 的特例）",
+          "value": "这个特例询问在所指定的有限域范围内能否达到维数上界 \\(27\\)。其重复满列使 \\(k_{r-1}+(t-r+1)=5>4=k_t\\)，超出命题 3.12 的充分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yong Jin",
+          "Yuhao Ning",
+          "Dengming Xu",
+          "Chengming Duan"
+        ],
+        "locator": "arXiv:2611.19070v1, §4, Problem 1, final sentence, printed and PDF p. 18.",
+        "path": "README.md",
+        "prior_credit": "Jin, Ning, Xu and Duan give the binary construction in Example 3.5 and pose the odd-order case in Problem 1. The TrureTuring contributors prove this case in FerrersRankNine.problem1_rank_nine.",
+        "revision": "2f940d64abbc72971eb3d020658a0eb508102c21",
+        "sha256": "24078e674ecfd6cb39bb2f54acca41e8104579f29f251ae869f6e676b1abd437"
+      },
+      "state": "preparing",
+      "target_digest": "b2f0203854e230f9f533eba36801bebb6e7aaf51fdd32e99b23709e70e094f58"
+    }
+  }
 }
