@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict inequality excludes q = 3, and the parity excludes all even orders, including q = 2.",
+      "clause": "field-range",
+      "conclusion": "For every eligible field the target asserts existence of an optimal code and a bound on all competitors.",
+      "definitions": "Field supplies the field operations and Fintype.card gives the field order q, necessarily a prime power.",
+      "dependencies": "The equivalence of the cardinality formulation and the source range uses the prime-power order of finite fields.",
+      "hypotheses": "Odd q and 3 < q are joint conditions on the same field and govern both conclusions.",
+      "nonvacuity": "Prime order 5 and composite prime-power order 9 both satisfy the field hypotheses.",
+      "quantifiers": "The outer universal ranges over finite fields, so a code may depend on the chosen field.",
+      "scope_and_credit": "The range is the one Jin, Ning, Xu and Duan state in the final sentence of Problem 1 on page 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The height changes at zero-based columns 3 and 6, and column 11 still has the full height 12.",
+      "clause": "diagram",
+      "conclusion": "The first three columns have height 6, the next three have height 9, and the last six have height 12.",
+      "definitions": "Notation 2.10 replaces each listed block height by three columns whose heights are three times that block height.",
+      "dependencies": "Notation 2.10 on page 6 and the drawing in Example 3.5 on page 11 agree with Definition 2.1 on page 3.",
+      "hypotheses": "This shape fixes the four width-three blocks of heights 2, 3, 4 and 4 in block units.",
+      "nonvacuity": "Column zero permits six positions, and each of the last six columns permits all twelve positions.",
+      "quantifiers": "The height function covers every column in the fixed twelve-column index type Fin 12.",
+      "scope_and_credit": "The diagram is the specific one named by Jin, Ning, Xu and Duan in Problem 1 and drawn in Example 3.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row at the height is already below the diagram, while the preceding row is an allowed position.",
+      "clause": "support",
+      "conclusion": "The subspace consists of matrices whose support is contained in the diagram support of page 4.",
+      "definitions": "Rows use zero-based indices, so a cell is outside the shape precisely when its row index is at least the column height.",
+      "dependencies": "Definition 2.1 and the shaped-matrix definition on page 4 supply the support convention.",
+      "hypotheses": "For a member of the chosen subspace, the implication requires a zero at every position below the column height.",
+      "nonvacuity": "The zero matrix meets the support definition, and a matrix with one unit entry in an allowed cell meets it as well.",
+      "quantifiers": "Support is required for each matrix of the subspace and for every row and column index.",
+      "scope_and_credit": "The freeze uses the paper’s Ferrers support on the fixed diagram for both the constructed code and every competitor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A supported subspace of dimension 26 or lower fails the existence claim even if it has the required minimum distance.",
+      "clause": "linear-code-dimension",
+      "conclusion": "The exact dimension of the witnessing code is 27, attaining the dimension bound for distance nine.",
+      "definitions": "Submodule F expresses an F-linear code in the space of twelve-by-twelve matrices, and Module.finrank is its F-dimension.",
+      "dependencies": "Lemma 2.4 on page 4 gives the dimension bound, and the optimality definition on page 5 requires attaining it.",
+      "hypotheses": "The witness must have Ferrers support in addition to satisfying the two rank requirements within the same existential binder.",
+      "nonvacuity": "Dimension 27 is positive and fits inside the ambient support space of dimension 117, so the rank minimum has nonzero candidates.",
+      "quantifiers": "For every field satisfying the two order conditions, there exists a field-dependent submodule C.",
+      "scope_and_credit": "The question of attainment in the odd-order range is from Problem 1. Example 3.5 supplies the binary construction and the same bound value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank nine meets the weak inequality and rank eight violates it. Zero is excluded from the test.",
+      "clause": "rank-lower-bound",
+      "conclusion": "Every distinct pair of codewords is separated by rank distance at least nine, since their difference is a nonzero codeword.",
+      "definitions": "Matrix.rank is the rank over F. In a linear code each difference of distinct codewords is nonzero and belongs to the code.",
+      "dependencies": "The equality between minimum pairwise rank distance and minimum nonzero matrix rank is given on page 4.",
+      "hypotheses": "The lower bound is applied after assuming membership of the submodule and inequality to the zero matrix.",
+      "nonvacuity": "The required dimension 27 gives nonzero codewords, so this rank condition constrains the existence witness.",
+      "quantifiers": "All nonzero codewords must meet the lower bound, with C supplied by the existence clause or D by the competitor clause.",
+      "scope_and_credit": "This is the lower-bound half of the exact distance in the paper example. The existence clause separately requires attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A code whose nonzero matrices all have rank at least ten cannot supply the displayed rank-nine witness.",
+      "clause": "rank-attainment",
+      "conclusion": "The attaining matrix makes the minimum exactly nine when combined with the pointwise lower bound.",
+      "definitions": "The paper defines minimum rank distance of a linear code as the least rank among its nonzero codewords.",
+      "dependencies": "Page 4 gives the exact minimum formula and the final sentence of Problem 1 fixes d at nine.",
+      "hypotheses": "The same C already has the pointwise rank lower bound, dimension 27 and the required support.",
+      "nonvacuity": "The explicit witness is a member of the constructed code and its inequality to zero is part of the assertion.",
+      "quantifiers": "Within the witness C, the target requires at least one matrix M belonging to C with rank exactly nine.",
+      "scope_and_credit": "The source’s exact distance is preserved. The pinned theorem supplies the attaining matrix for the odd-order example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero subspace satisfies the rank condition vacuously and has dimension zero. For positive dimension the actual minimum is at least nine.",
+      "clause": "dimension-upper-bound",
+      "conclusion": "Every such subspace has F-dimension at most 27, and the independent existence clause attains that bound.",
+      "definitions": "The dimension bound specializes Lemma 2.4 to the twelve-column diagram and the specified rank distance.",
+      "dependencies": "In Lemma 2.4 the cut deleting the rightmost eight columns leaves 6 + 6 + 6 + 9 = 27 positions. Its restriction to any competitor is injective because a kernel matrix has at most eight nonzero columns.",
+      "hypotheses": "A competitor must satisfy support and the rank-at-least-nine condition, with no exact-distance witness needed for the bound.",
+      "nonvacuity": "The existence witness itself satisfies both competitor hypotheses and achieves equality in this dimension bound.",
+      "quantifiers": "Within each eligible field, the bound applies to every supported competitor submodule D with the pointwise rank lower bound.",
+      "scope_and_credit": "The explicit upper bound is the Etzion–Silberstein bound cited as Lemma 2.4, while attaining it in this odd-order range is the Jin–Ning–Xu–Duan question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1c16970b201f14e848f6271c6ecfd117c3f20cac638719b0bc34ed223169e7c",
+  "repository": "lean4human/L4H-20261209-133725-1718-JinNingXuDuanFerrersRankNine",
+  "reviewer_operation": "site-review-S3SRTyfzAmBa4Shk9HSK1Uh9NGfV6pYLDZRqi2fMnHM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of Problem 1 on page 18 supplies the field range, the specific diagram and distance nine. Definitions on pages 3–5 specify linear subspaces, support, exact minimum rank distance and optimality, while Notation 2.10 on page 6 and Example 3.5 on page 11 identify the column profile. The nine cut counts at distance nine are 27, 31, 33, 36, 37, 36, 33, 31 and 27, so the Etzion–Silberstein bound is 27. Keeping the first four columns is injective on any supported subspace with nonzero ranks at least nine, since a kernel matrix can have nonzero entries in at most eight columns. This justifies the explicit universal bound already described in the frozen README. The frozen existential conjunct supplies dimension 27, the lower rank bound and an attaining nonzero word under the same field assumptions. The other three questions on page 18 have their own scope.",
+  "source_digest": "24078e674ecfd6cb39bb2f54acca41e8104579f29f251ae869f6e676b1abd437",
+  "target_id": "proposition"
+}

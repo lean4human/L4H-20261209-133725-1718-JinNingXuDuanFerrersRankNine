@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(F\\) be a finite field of odd order \\(q>3\\).",
+      "id": "field-range",
+      "lean_fragment": "∀ (F : Type) [Field F] [Fintype F],\n    Odd (Fintype.card F) → 3 < Fintype.card F →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\mathcal D=[[2,3,4,4]]_3\\) be the \\(12\\times12\\) Ferrers diagram with top-aligned column heights \\((6,6,6,9,9,9,12,12,12,12,12,12)\\).",
+      "id": "diagram",
+      "lean_fragment": "def JinNingXuDuanFerrersRankNine.height (j : Fin 12) : ℕ :=\n  if j.val < 3 then 6 else if j.val < 6 then 9 else 12",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A supported matrix has zero entries below the prescribed height in each column.",
+      "id": "support",
+      "lean_fragment": "∀ M ∈ C, ∀ i j : Fin 12, JinNingXuDuanFerrersRankNine.height j ≤ i.val → M i j = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist, for every such \\(F\\), an \\(F\\)-linear subspace \\(C\\) of \\(12\\times12\\) matrices supported on \\(\\mathcal D\\), of dimension \\(27\\) and minimum rank distance exactly \\(9\\)?",
+      "id": "linear-code-dimension",
+      "lean_fragment": "∃ C : Submodule F (Matrix (Fin 12) (Fin 12) F),\n        JinNingXuDuanFerrersRankNine.Supported C ∧ Module.finrank F C = 27",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a linear code, minimum rank distance \\(9\\) means that every nonzero codeword has rank at least \\(9\\) and some nonzero codeword has rank \\(9\\).",
+      "id": "rank-lower-bound",
+      "lean_fragment": "def JinNingXuDuanFerrersRankNine.MinDistanceAtLeastNine {F : Type*} [Field F]\n    (C : Submodule F (Matrix (Fin 12) (Fin 12) F)) : Prop :=\n  ∀ M ∈ C, M ≠ 0 → 9 ≤ M.rank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and some nonzero codeword has rank \\(9\\).",
+      "id": "rank-attainment",
+      "lean_fragment": "JinNingXuDuanFerrersRankNine.MinDistanceAtLeastNine C ∧\n            ∃ M ∈ C, M ≠ 0 ∧ M.rank = 9",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target also states that every supported \\(F\\)-linear subspace whose nonzero matrices have rank at least \\(9\\) has dimension at most \\(27\\).",
+      "id": "dimension-upper-bound",
+      "lean_fragment": "∀ D : Submodule F (Matrix (Fin 12) (Fin 12) F),\n        JinNingXuDuanFerrersRankNine.Supported D →\n          JinNingXuDuanFerrersRankNine.MinDistanceAtLeastNine D → Module.finrank F D ≤ 27",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f940d64abbc72971eb3d020658a0eb508102c21",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement makes optimality explicit by requiring a supported dimension-27 code with minimum rank distance nine and bounding every supported competitor whose nonzero ranks are at least nine.",
+      "credit": "Yong Jin, Yuhao Ning, Dengming Xu and Chengming Duan pose the odd-order example and give the binary construction. The dimension bound is due to Etzion and Silberstein. The pinned TrureTuring declaration gives the affirmative formal solution.",
+      "motivation": "The diagram has repeated full columns and gives 5 > 4 in the sufficient inequality of Proposition 3.12. The authors ask whether the sharp dimension can still be reached at rank distance nine throughout the indicated field range.",
+      "statement": "Let \\(F\\) be a finite field of odd order \\(q>3\\). Let \\(\\mathcal D=[[2,3,4,4]]_3\\) be the \\(12\\times12\\) Ferrers diagram with top-aligned column heights \\((6,6,6,9,9,9,12,12,12,12,12,12)\\). Does there exist, for every such \\(F\\), an \\(F\\)-linear subspace \\(C\\) of \\(12\\times12\\) matrices supported on \\(\\mathcal D\\), of dimension \\(27\\) and minimum rank distance exactly \\(9\\)?",
+      "title": "Optimal rank-distance-nine codes for [[2,3,4,4]]₃ (Jin–Ning–Xu–Duan, Problem 1 example)"
+    },
+    "zh": {
+      "contribution": "冻结命题要求存在一个支撑于指定图形、维数为 27 且最小秩距离恰为九的线性码，并明确约束所有支撑于该图形且非零码字秩至少为九的线性码。",
+      "credit": "Yong Jin、Yuhao Ning、Dengming Xu 和 Chengming Duan 在问题 1 末句提出奇数阶情形，在例 3.5 给出二元域构造。维数界由 Etzion 和 Silberstein 给出，固定版本的 TrureTuring 声明给出肯定的形式化解答。",
+      "motivation": "这个图形有重复满列，命题 3.12 的充分条件在此给出 5 > 4。作者询问在指定的有限域范围内，秩距离为九时能否始终达到维数上界。",
+      "statement": "设 \\(F\\) 是奇数阶有限域，\\(q=|F|>3\\)。令 \\(\\mathcal D=[[2,3,4,4]]_3\\) 为 \\(12\\times12\\) Ferrers 图，其各列顶端对齐，列高依次为 \\((6,6,6,9,9,9,12,12,12,12,12,12)\\)。对每个这样的 \\(F\\)，是否都存在由 \\(12\\times12\\) 矩阵组成并支撑于 \\(\\mathcal D\\) 的 \\(F\\)-线性子空间 \\(C\\)，使其维数为 \\(27\\)，最小秩距离恰为 \\(9\\)？",
+      "title": "[[2,3,4,4]]₃ 上秩距离为九的最优 Ferrers 图秩度量码（Jin–Ning–Xu–Duan，问题 1 的特例）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-133725-1718-JinNingXuDuanFerrersRankNine",
+  "review_scope": {
+    "boundary_cases": "The first admissible order is five and odd prime powers such as nine are included. The height tests change at columns 3 and 6 in zero-based indexing. The lower bound tests nonzero codewords.",
+    "correspondence": {
+      "conclusion": "Each eligible field admits a supported dimension-27 code with minimum rank distance exactly nine. For the same field all supported submodules with the rank lower bound have dimension at most 27.",
+      "correspondence": "The diagram unfolds to column heights 6, 6, 6, 9, 9, 9, 12, 12, 12, 12, 12, 12. The nonzero rank bound and an attaining word give the paper’s exact distance. Lemma 2.4 yields the explicit competitor bound.",
+      "definitions": "Definitions on pages 3–5 and Notation 2.10 on page 6 interpret the block profile, support, linearity, actual minimum rank distance and optimal dimension.",
+      "hypotheses": "The field is finite, its order is odd and greater than three, and the row and column types both have size twelve. The code is an F-linear subspace with support inside the specified shape.",
+      "reviewer": "site-review-S3SRTyfzAmBa4Shk9HSK1Uh9NGfV6pYLDZRqi2fMnHM",
+      "scope": "The formal target covers the final question of Problem 1. The general construction question that precedes it and both questions about nilpotent kernel chains in Problem 2 have separate coordinates.",
+      "source_statement": "The final sentence of Problem 1 in §4 on page 18 of arXiv:2611.19070v1 asks for an optimal code for the displayed diagram and distance nine when q > 3 is an odd prime power."
+    },
+    "dependencies": "The source definitions are on pages 3–6. Example 3.5 identifies the same diagram and dimension on page 11, and Proposition 3.12 on page 14 explains the context of Problem 1.",
+    "domains": "F ranges over finite fields of any odd order above three. The code spaces are linear submodules of matrices over that F with both indices in Fin 12.",
+    "nonvacuity": "There are fields of order five and nine. The existential clause demands a positive dimension and a nonzero attaining matrix, and its witness achieves equality in the universal bound.",
+    "preparer": "site-publication-2f940d64abbc72971eb3d020658a0eb508102c21",
+    "reviewer": "site-review-S3SRTyfzAmBa4Shk9HSK1Uh9NGfV6pYLDZRqi2fMnHM",
+    "source_sha256": "24078e674ecfd6cb39bb2f54acca41e8104579f29f251ae869f6e676b1abd437",
+    "target_digest": "b2f0203854e230f9f533eba36801bebb6e7aaf51fdd32e99b23709e70e094f58"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yong Jin",
+      "Yuhao Ning",
+      "Dengming Xu",
+      "Chengming Duan"
+    ],
+    "locator": "arXiv:2611.19070v1, §4, Problem 1, final sentence, printed and PDF p. 18.",
+    "path": "README.md",
+    "prior_credit": "Jin, Ning, Xu and Duan give the binary construction in Example 3.5 and pose the odd-order case in Problem 1. The TrureTuring contributors prove this case in FerrersRankNine.problem1_rank_nine.",
+    "revision": "2f940d64abbc72971eb3d020658a0eb508102c21",
+    "sha256": "24078e674ecfd6cb39bb2f54acca41e8104579f29f251ae869f6e676b1abd437"
+  },
+  "source_digest": "24078e674ecfd6cb39bb2f54acca41e8104579f29f251ae869f6e676b1abd437",
+  "sources": {
+    "README.md": {
+      "sha256": "24078e674ecfd6cb39bb2f54acca41e8104579f29f251ae869f6e676b1abd437"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Number of allowed entries in a column of the Ferrers diagram [[2,3,4,4]]₃. -/\ndef JinNingXuDuanFerrersRankNine.height (j : Fin 12) : ℕ :=\n  if j.val < 3 then 6 else if j.val < 6 then 9 else 12\n\n/-- Codewords have zero entries below the top-aligned column heights. -/\ndef JinNingXuDuanFerrersRankNine.Supported {F : Type*} [Field F]\n    (C : Submodule F (Matrix (Fin 12) (Fin 12) F)) : Prop :=\n  ∀ M ∈ C, ∀ i j : Fin 12, JinNingXuDuanFerrersRankNine.height j ≤ i.val → M i j = 0\n\n/-- Every nonzero codeword has rank at least nine. -/\ndef JinNingXuDuanFerrersRankNine.MinDistanceAtLeastNine {F : Type*} [Field F]\n    (C : Submodule F (Matrix (Fin 12) (Fin 12) F)) : Prop :=\n  ∀ M ∈ C, M ≠ 0 → 9 ≤ M.rank\n\n/-- Jin–Ning–Xu–Duan, Problem 1, the displayed rank-nine example. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Fintype F],\n    Odd (Fintype.card F) → 3 < Fintype.card F →\n      (∃ C : Submodule F (Matrix (Fin 12) (Fin 12) F),\n        JinNingXuDuanFerrersRankNine.Supported C ∧ Module.finrank F C = 27 ∧\n          JinNingXuDuanFerrersRankNine.MinDistanceAtLeastNine C ∧\n            ∃ M ∈ C, M ≠ 0 ∧ M.rank = 9) ∧\n      (∀ D : Submodule F (Matrix (Fin 12) (Fin 12) F),\n        JinNingXuDuanFerrersRankNine.Supported D →\n          JinNingXuDuanFerrersRankNine.MinDistanceAtLeastNine D → Module.finrank F D ≤ 27)\n",
+    "state": "preparing",
+    "target_digest": "b2f0203854e230f9f533eba36801bebb6e7aaf51fdd32e99b23709e70e094f58"
+  },
+  "target_id": "proposition"
+}
