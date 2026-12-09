@@ -24,6 +24,30 @@
           "value": "这个特例询问在所指定的有限域范围内能否达到维数上界 \\(27\\)。其重复满列使 \\(k_{r-1}+(t-r+1)=5>4=k_t\\)，超出命题 3.12 的充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible order is five and odd prime powers such as nine are included. The height tests change at columns 3 and 6 in zero-based indexing. The lower bound tests nonzero codewords.",
+        "correspondence": {
+          "conclusion": "Each eligible field admits a supported dimension-27 code with minimum rank distance exactly nine. For the same field all supported submodules with the rank lower bound have dimension at most 27.",
+          "correspondence": "The diagram unfolds to column heights 6, 6, 6, 9, 9, 9, 12, 12, 12, 12, 12, 12. The nonzero rank bound and an attaining word give the paper’s exact distance. Lemma 2.4 yields the explicit competitor bound.",
+          "definitions": "Definitions on pages 3–5 and Notation 2.10 on page 6 interpret the block profile, support, linearity, actual minimum rank distance and optimal dimension.",
+          "hypotheses": "The field is finite, its order is odd and greater than three, and the row and column types both have size twelve. The code is an F-linear subspace with support inside the specified shape.",
+          "reviewer": "site-review-S3SRTyfzAmBa4Shk9HSK1Uh9NGfV6pYLDZRqi2fMnHM",
+          "scope": "The formal target covers the final question of Problem 1. The general construction question that precedes it and both questions about nilpotent kernel chains in Problem 2 have separate coordinates.",
+          "source_statement": "The final sentence of Problem 1 in §4 on page 18 of arXiv:2611.19070v1 asks for an optimal code for the displayed diagram and distance nine when q > 3 is an odd prime power."
+        },
+        "dependencies": "The source definitions are on pages 3–6. Example 3.5 identifies the same diagram and dimension on page 11, and Proposition 3.12 on page 14 explains the context of Problem 1.",
+        "domains": "F ranges over finite fields of any odd order above three. The code spaces are linear submodules of matrices over that F with both indices in Fin 12.",
+        "evidence": {
+          "audit_sha256": "b0c0d84bcad9c1b529838af58f9c68a8d5fe3d5c8cdb5f2c57c95565bdff64eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1c16970b201f14e848f6271c6ecfd117c3f20cac638719b0bc34ed223169e7c"
+        },
+        "nonvacuity": "There are fields of order five and nine. The existential clause demands a positive dimension and a nonzero attaining matrix, and its witness achieves equality in the universal bound.",
+        "preparer": "site-publication-2f940d64abbc72971eb3d020658a0eb508102c21",
+        "reviewer": "site-review-S3SRTyfzAmBa4Shk9HSK1Uh9NGfV6pYLDZRqi2fMnHM",
+        "source_sha256": "24078e674ecfd6cb39bb2f54acca41e8104579f29f251ae869f6e676b1abd437",
+        "target_digest": "b2f0203854e230f9f533eba36801bebb6e7aaf51fdd32e99b23709e70e094f58"
+      },
       "source": {
         "authors": [
           "Yong Jin",
@@ -37,7 +61,7 @@
         "revision": "2f940d64abbc72971eb3d020658a0eb508102c21",
         "sha256": "24078e674ecfd6cb39bb2f54acca41e8104579f29f251ae869f6e676b1abd437"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2f0203854e230f9f533eba36801bebb6e7aaf51fdd32e99b23709e70e094f58"
     }
   }
